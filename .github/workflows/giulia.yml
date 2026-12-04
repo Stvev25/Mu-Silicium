@@ -1,0 +1,26 @@
+name: Build giulia UEFI
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: bash ./setup_env.sh -p apt
+
+      - name: Build giulia (model 0)
+        run: python3 build_uefi.py -d giulia -m 0 -r RELEASE -c
+
+      - name: Upload UEFI image
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mu-giulia-0
+          path: Mu-giulia*.img
+          compression-level: 9
