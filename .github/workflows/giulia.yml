@@ -12,6 +12,9 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Refresh apt lists
+        run: sudo apt-get update
+
       - name: Install dependencies
         run: bash ./setup_env.sh -p apt
 
