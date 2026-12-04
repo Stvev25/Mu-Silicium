@@ -91,4 +91,4 @@
   #
   # ACPI Tables
   #
-  #giulia/AcpiTables.inf
+  giuliaPkg/AcpiTables/AcpiTables.inf
