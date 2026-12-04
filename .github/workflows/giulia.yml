@@ -18,6 +18,9 @@ jobs:
       - name: Install dependencies
         run: bash ./setup_env.sh -p apt
 
+      - name: Apply FDT HOB patch (Linux support)
+        run: patch -p1 < mu-silicium-fdt-hob.patch
+
       - name: Build giulia (model 0)
         run: python3 build_uefi.py -d giulia -m 0 -r RELEASE -c
 
